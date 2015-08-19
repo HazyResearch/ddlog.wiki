@@ -1,5 +1,3 @@
-# ddlog Manual
-
 ddlog is a language for writing DeepDive applications in datalog-like syntax.
 A ddlog program is compiled into the configuration file in deepdive's
 format, and can be used to run applications.
