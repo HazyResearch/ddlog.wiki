@@ -55,8 +55,8 @@ a different variable.
 Typical datalog rules can be used for defining how a relation is derived from
 other relations.
 The head is the relation being defined, and the body is a conjunction of conjunctive query bodies,
-separated by comma.
-Disjunctive cases are expressed with multiple bodies separated by a semicolon.
+separated by commas.
+Disjunctive cases are expressed with multiple bodies separated by semicolons.
 
 For example, the following program states that the tuples of `Q` are derived
 from `R` and `S`, where the second column of `R` is *unified* with the first column
@@ -64,8 +64,8 @@ of `S`, i.e., the body is a equi-join between `R` and `S`.
 ```
 Q(x, y) :- R(x, y), S(y).
 ```
-Here, `Q(x, y)` is the head, and `R(x, y)` and `S(y)` are body atoms. `x` and `y`
-are variables of the rule.
+Here, `Q(x, y)` is the head, and `R(x, y)` and `S(y)` are body *atoms*. `x` and `y`
+are *variables* of the rule.
 
 ### Expressions
 Expressions can be used in the atom columns. Expressions in the head atom will be output
@@ -106,7 +106,8 @@ A placeholder `_` can be used in columns of body atoms, indicating the output is
 irrelevant to that column.
 
 ## Aggregation
-Use aggregation functions in the head, the rest of variables are group by columns.
+Using aggregation functions in the head atom columns indicates doing a group by
+on the rest of columns, and an aggregate .
 Supported aggregation functions are SUM, MAX, MIN, ARRAY_AGG, COUNT.
 For example,
 ```
@@ -115,8 +116,9 @@ Q(a,b,MAX(c)) :- R(a,b,c).
 will group by the first and second columns of `R`, and take the max of the third column.
 
 ## Supervision Rule
-A supervision rule is used for supervising the random variables, i.e., setting
-training data. The syntax is the same as a normal datalog rule, with an annotaion
+A supervision rule is used for scoping and supervising the random variables, i.e.,
+defining variable set and training data.
+The syntax is the same as a normal datalog rule, with an annotaion
 `@label(column_variable)`. For example,
 ```
 @label(is_true)
@@ -135,12 +137,15 @@ For example,
 ```
 @weight(3)
 smoke(x) => cancer(x) :- person(x).
-@weight(3)
-smoke(x)  =  smoke(y) :- friend(x,y).
+@weight(feature)
+smoke(x)  =  smoke(y) :- friend(x, y, feature).
 ```
 The first rule expresses that a person smokes implies he/she has a cancer.
 The second rule expresses that if `x` and `y` are friends, they both smoke or neither
-smokes. Supported deepdive factor function and corresponding syntax of head are:
+smokes, and the weight is tying to the feature column in `friend` relation.
+The weight can also be a string constant, meaning the rule's factors all tie to
+the same weight.
+Supported deepdive factor function and corresponding syntax of head are:
 ```
 Imply  : A1, A2, ... => An
 Equal  : A1 = A2 = ... = An
@@ -219,3 +224,4 @@ has_spouse_candidates += ext_has_spouse(s, p1_id, p1_text, p2_id, p2_text) :-
   people_mentions(s, _, _, p1_text, p1_id),
   people_mentions(s, _, _, p2_text, p2_id).
 ```
+
