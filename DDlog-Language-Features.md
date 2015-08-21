@@ -196,7 +196,7 @@ or
 returns relation_type_declaration
 ```
 `relation_type_declaration` can either be a list of column name and types, or
-`like relation_name` to use the same schema as in the reltion. `implementation` is
+`rows like relation_name` to use the same schema as in the reltion. `implementation` is
 ```
 implementation "path_to_udf" handles tsv lines
 ```
